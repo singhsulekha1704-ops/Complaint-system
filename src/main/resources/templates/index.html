@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Complaint System</title>
+    <style>
+        body { font-family: Arial; background: #eef2ff; display: flex; justify-content: center; padding: 40px; }
+        .box { background: white; width: 420px; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.15); }
+        h2 { text-align: center; color: #4338ca; }
+        label { font-weight: bold; color: #333; }
+        input, textarea { width: 100%; padding: 10px; margin: 6px 0 15px 0; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #4338ca; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+        button:hover { background: #3730a3; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Submit Your Complaint</h2>
+        <form action="/submit" method="post">
+            <label>Name:</label>
+            <input type="text" name="name" required>
+
+            <label>Email:</label>
+            <input type="email" name="email" required>
+
+            <label>Subject:</label>
+            <input type="text" name="subject" required>
+
+            <label>Description:</label>
+            <textarea name="description" rows="4" required></textarea>
+
+            <button type="submit">Submit Complaint</button>
+        </form>
+    </div>
+</body>
+</html>

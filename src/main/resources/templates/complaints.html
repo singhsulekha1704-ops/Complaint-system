@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>All Complaints</title>
+    <style>
+        body { font-family: Arial; background: #eef2ff; padding: 40px; }
+        .box { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.15); }
+        h2 { text-align: center; color: #4338ca; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #4338ca; color: white; }
+        a { display: inline-block; margin-top: 15px; color: #4338ca; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>All Complaints</h2>
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Subject</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            <tr th:each="c : ${complaints}">
+                <td th:text="${c.name}"></td>
+                <td th:text="${c.email}"></td>
+                <td th:text="${c.subject}"></td>
+                <td th:text="${c.description}"></td>
+                <td th:text="${c.status}"></td>
+                <td>
+<a th:href="@{/resolve/{id}(id=${c.id})}">Resolve</a>
+<a th:href="@{/delete/{id}(id=${c.id})}">Delete</a>
+</td>
+            </tr>
+        </table>
+        <a href="/">Submit New Complaint</a>
+    </div>
+</body>
+</html>
